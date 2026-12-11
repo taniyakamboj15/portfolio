@@ -47,6 +47,15 @@ export const metadata: Metadata = {
     description:
       "Full-Stack & GenAI Engineer — React Flow, Next.js, FastAPI, LangChain, Pinecone RAG & n8n.",
   },
+  icons: {
+    icon: [
+      { url: "/favicoyn-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+      { url: "/software-developer.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon-48x48.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -65,6 +74,7 @@ const PERSON_JSON_LD = {
   name: PROFILE.name,
   jobTitle: "Associate Software Engineer (Full-Stack & AI)",
   url: siteUrl,
+  image: `${siteUrl}/software-developer.png`,
   email: `mailto:${PROFILE_LINKS.email}`,
   address: {
     "@type": "PostalAddress",
