@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --bg-dark: #111111;
+    --bg-cream: #f4efe6;
+    --accent-vermilion: #e54826;
+  }
+
+  html {
+    background-color: #111111;
+    color: #f4efe6;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #111111;
+    color: #f4efe6;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #e54826;
+    color: #f4efe6;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-signature {
+  font-family: "Sacramento", "Caveat", cursive;
+}
+
+/* Subtle paper grain & architectural matrix */
+.bg-editorial-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 230, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 230, 0.03) 1px, transparent 1px);
+}
+
+.bg-illuminated-vermilion {
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, rgba(229, 72, 38, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 72, 38, 0.16) 1px, transparent 1px);
+}
+
+/* Tactile keyboard keycap bevel + back-glow hover */
+.keycap-tile {
+  position: relative;
+  background: linear-gradient(180deg, #1b1b1d 0%, #121214 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 3px 0 #09090a,
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.keycap-tile:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 5px 0 #09090a,
+    0 0 24px -4px var(--key-glow, rgba(229, 72, 38, 0.55));
+}
+
+.keycap-tile:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 0 #09090a,
+    0 0 18px -2px var(--key-glow, rgba(229, 72, 38, 0.65));
+}
+
+/* Hide default cursor only on desktop fine pointers when custom cursor active */
+@media (pointer: fine) {
+  body.custom-cursor-ready,
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button {
+    cursor: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2927;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e54826;
+}
+
+/* Single-page A4 print isolation for ResumeModal */
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-print-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  .resume-print-card {
+    max-height: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .resume-sheet {
+    overflow: visible !important;
+    padding: 0 !important;
+    font-size: 9.8pt !important;
+    line-height: 1.32 !important;
+  }
+}
