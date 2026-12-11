@@ -176,12 +176,12 @@ function detectUiActions(question: string): UiActionPayload[] {
     q.includes("schedule") ||
     q.includes("connect") ||
     q.includes("message") ||
-    q.includes("n8n") ||
+    q.includes("inquiry") ||
     q.includes("contact")
   ) {
     actions.push({
       type: "open_lead_form",
-      label: "Send Inquiry via n8n",
+      label: "Send Inquiry / Message",
     });
   }
 
@@ -229,7 +229,7 @@ function synthesizeAnswer(
     q.includes("contact")
   ) {
     parts.push(
-      `- Use the **n8n Lead / Interview Sync** card below or email **${PROFILE_LINKS.email}**.`
+      `- Use the **Direct Inquiry / Message** card below or email **${PROFILE_LINKS.email}**.`
     );
   }
 

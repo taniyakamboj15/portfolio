@@ -34,7 +34,7 @@ const SUGGESTED_PROMPTS = [
   "Show me NovaOps RAG architecture",
   "Fetch Taniya's live GitHub repositories",
   "What did she build at 75way Technologies?",
-  "Schedule / connect via n8n workflow",
+  "Send a hiring or project inquiry",
 ];
 
 function InlineFormatted({ text }: { text: string }) {
@@ -149,7 +149,7 @@ export function AskAiDrawer({
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      text: `Hi! I'm **${PROFILE.name}'s RAG + Tool-Calling AI**. Ask about **NovaOps**, **React Flow (50+ nodes)**, live **GitHub repos**, or ask to **connect via n8n**.`,
+      text: `Hi! I'm **${PROFILE.name}'s RAG + Tool-Calling AI**. Ask about **NovaOps**, **React Flow (50+ nodes)**, live **GitHub repos**, or **send a direct inquiry**.`,
     },
   ]);
 
@@ -350,7 +350,7 @@ export function AskAiDrawer({
                     Ask About Taniya
                   </h3>
                   <p className="font-mono text-[10px] text-[#8b857c]">
-                    Streaming RAG · Tool Calling · n8n
+                    Streaming RAG · Tool Calling · Portfolio AI
                   </p>
                 </div>
               </div>
@@ -492,7 +492,7 @@ export function AskAiDrawer({
                 </div>
               ))}
 
-              {/* Point 3: Inline n8n Lead & Interview Connector */}
+              {/* Inline Direct Inquiry & Interview Connector */}
               {showLeadCard && (
                 <form
                   onSubmit={handleLeadSubmit}
@@ -501,7 +501,7 @@ export function AskAiDrawer({
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#e54826]">
                       <CalendarCheck className="h-3.5 w-3.5" />
-                      n8n Lead / Interview Sync
+                      Direct Inquiry / Interview
                     </span>
                     <button
                       type="button"
@@ -553,8 +553,8 @@ export function AskAiDrawer({
                     className="w-full rounded-lg bg-[#e54826] py-1.5 text-xs font-semibold text-[#f4efe6] hover:bg-[#ff5733] disabled:opacity-60"
                   >
                     {leadStatus === "sending"
-                      ? "Sending to n8n..."
-                      : "Send via n8n"}
+                      ? "Sending message..."
+                      : "Send Message"}
                   </button>
                   {leadFeedback && (
                     <p

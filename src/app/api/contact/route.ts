@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { PROFILE_LINKS } from "@/data/portfolio";
-import { forwardLeadToN8n } from "@/lib/n8n-client";
+import { deliverLeadMessage } from "@/lib/lead-delivery";
 import { checkRateLimit, getClientIp } from "@/lib/redis-cache";
 import { EMAIL_RE, sanitizeInput } from "@/lib/sanitize";
 
@@ -50,80 +49,25 @@ export async function POST(request: Request) {
       );
     }
 
-    const n8nResult = await forwardLeadToN8n({
+    const delivery = await deliverLeadMessage({
       name,
       email,
       intent,
-      note: message,
-      source: "portfolio-contact-form",
+      message,
+      source: "Portfolio Contact Modal",
+      subjectPrefix: "Portfolio Message",
     });
-    if (n8nResult.delivered) {
-      return NextResponse.json({
-        ok: true,
-        provider: "n8n-webhook",
-        message:
-          n8nResult.message ||
-          "Message sent to Taniya! She'll get back to you soon.",
-      });
-    }
 
-    const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
-    if (web3FormsKey) {
-      const w3Res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          subject: `[${intent}] Portfolio Message from ${name}`,
-          from_name: name,
-          email,
-          message: `Intent: ${intent}\n\n${message}`,
-        }),
-      });
-
-      if (w3Res.ok) {
-        return NextResponse.json({
-          ok: true,
-          provider: "web3forms",
-          message: "Message sent to Taniya! She'll get back to you soon.",
-        });
-      }
-    }
-
-    const fsRes = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE_LINKS.email)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          intent,
-          message,
-          _subject: `[${intent}] Portfolio Inquiry from ${name}`,
-        }),
-      }
-    );
-
-    if (!fsRes.ok) {
+    if (!delivery.delivered) {
       return NextResponse.json(
-        {
-          error:
-            "Could not deliver automatically right now. Please email directly.",
-        },
+        { error: delivery.error },
         { status: 502 }
       );
     }
 
     return NextResponse.json({
       ok: true,
-      provider: "formsubmit",
+      provider: delivery.provider,
       message: "Message sent to Taniya! She'll get back to you soon.",
     });
   } catch {

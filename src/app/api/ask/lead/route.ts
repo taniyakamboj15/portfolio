@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { PROFILE_LINKS } from "@/data/portfolio";
-import { forwardLeadToN8n } from "@/lib/n8n-client";
+import { deliverLeadMessage } from "@/lib/lead-delivery";
 import { checkRateLimit, getClientIp } from "@/lib/redis-cache";
 import { EMAIL_RE, sanitizeInput } from "@/lib/sanitize";
 
@@ -12,7 +11,7 @@ interface LeadBody {
 }
 
 /**
- * n8n Webhook + Web3Forms + Email fallback lead-capture endpoint triggered from Ask AI drawer.
+ * Web3Forms lead-capture endpoint triggered from the Ask AI drawer.
  */
 export async function POST(req: Request) {
   try {
@@ -39,82 +38,30 @@ export async function POST(req: Request) {
       );
     }
 
-    const n8nResult = await forwardLeadToN8n({
+    const delivery = await deliverLeadMessage({
       name,
       email,
       intent,
-      note,
-      source: "portfolio-ai-agent",
+      message: note,
+      source: "Ask AI Assistant",
+      subjectPrefix: "AI Assistant Lead",
     });
-    if (n8nResult.delivered) {
-      return NextResponse.json({
-        ok: true,
-        provider: "n8n-webhook",
-        message:
-          n8nResult.message ||
-          "Message sent to Taniya! She'll get back to you soon.",
-      });
-    }
 
-    const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
-    if (web3FormsKey) {
-      const w3Res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          subject: `[${intent}] AI Assistant Lead from ${name}`,
-          from_name: name,
-          email,
-          message: `Intent: ${intent}\n\n${note}`,
-        }),
-      });
-
-      if (w3Res.ok) {
-        return NextResponse.json({
-          ok: true,
-          provider: "web3forms",
-          message: "Message sent to Taniya! She'll get back to you soon.",
-        });
-      }
-    }
-
-    const fsRes = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE_LINKS.email)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          intent,
-          message: `[AI Chat Lead · ${intent}]\n${note}`,
-          _subject: `[${intent}] AI Assistant Lead from ${name}`,
-        }),
-      }
-    );
-
-    if (!fsRes.ok) {
+    if (!delivery.delivered) {
       return NextResponse.json(
-        { error: "Unable to forward lead automatically right now." },
+        { error: "Unable to forward inquiry automatically right now." },
         { status: 502 }
       );
     }
 
     return NextResponse.json({
       ok: true,
-      provider: "email-bridge",
+      provider: delivery.provider,
       message: "Message sent to Taniya! She'll get back to you soon.",
     });
   } catch {
     return NextResponse.json(
-      { error: "Failed to submit lead." },
+      { error: "Failed to submit inquiry." },
       { status: 500 }
     );
   }
