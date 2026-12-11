@@ -39,8 +39,13 @@ export function ShippedCreamSection({
     });
 
     const onMove = (e: PointerEvent) => {
-      xTo(e.clientX + 24);
-      yTo(e.clientY - 90);
+      const clampedX = Math.min(window.innerWidth - 340, e.clientX + 24);
+      const clampedY = Math.min(
+        window.innerHeight - 250,
+        Math.max(16, e.clientY - 90)
+      );
+      xTo(clampedX);
+      yTo(clampedY);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -53,14 +58,14 @@ export function ShippedCreamSection({
 
     const ctx = gsap.context(() => {
       gsap.from(".shipped-row", {
-        y: 28,
+        y: 26,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
+        duration: 0.5,
+        stagger: 0.055,
         ease: "power2.out",
         scrollTrigger: {
           trigger: section,
-          start: "top 75%",
+          start: "top 78%",
           once: true,
         },
       });
@@ -76,14 +81,19 @@ export function ShippedCreamSection({
       className="relative z-30 scroll-mt-16 rounded-t-[2.5rem] border-t border-[#141414]/10 bg-[#f4efe6] px-4 py-24 text-[#141414] shadow-[0_-32px_90px_rgba(0,0,0,0.75)] sm:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14">
-          <h2 className="font-display text-4xl font-bold tracking-tight text-[#141414] sm:text-6xl">
-            Things I&apos;ve{" "}
-            <span className="font-serif-editorial font-normal italic text-[#e54826]">
-              shipped
-            </span>
-          </h2>
-          <div className="mt-2.5 h-[3px] w-16 bg-[#e54826]" />
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-4xl font-bold tracking-tight text-[#141414] sm:text-6xl">
+              Things I&apos;ve{" "}
+              <span className="font-serif-editorial font-normal italic text-[#e54826]">
+                built
+              </span>
+            </h2>
+            <div className="mt-2.5 h-[3px] w-16 bg-[#e54826]" />
+          </div>
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#555049]">
+            {String(PROJECTS.length).padStart(2, "0")} Selected Systems
+          </span>
         </div>
 
         {/* Editorial Numbered List */}
@@ -105,7 +115,7 @@ export function ShippedCreamSection({
                     onSelectProject(project);
                   }
                 }}
-                className="shipped-row group flex flex-col justify-between gap-4 py-8 transition-colors sm:flex-row sm:items-center sm:py-10"
+                className="shipped-row group flex flex-col justify-between gap-4 py-6 transition-colors sm:flex-row sm:items-center sm:py-7"
               >
                 <div className="flex items-start gap-5 sm:items-center sm:gap-8">
                   <span className="font-mono text-xs text-[#8b857c] transition-colors group-hover:text-[#e54826]">

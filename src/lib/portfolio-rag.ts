@@ -28,9 +28,9 @@ export const PORTFOLIO_CHUNKS: RagChunk[] = [
     id: "exp-75way",
     namespace: "experience",
     title:
-      "Associate Software Engineer — 75way Technologies Pvt Ltd (Jan 2026 – Present)",
+      "Associate Software Engineer — 75way Technologies Pvt Ltd (Jan 2026 - Present) · Client: GetVocal.ai",
     content: [
-      "Built a node-based workflow builder with React Flow supporting 50+ node types for visual workflow creation.",
+      "Engineered the visual workflow builder for client platform GetVocal.ai (https://www.getvocal.ai/) with React Flow supporting 50+ node types for conversational AI workflow creation.",
       "Reduced unnecessary re-renders in React dashboards by 30% using React.memo, useMemo, and useCallback.",
       "Developed REST APIs in Node.js/Express and FastAPI powering real-time dashboard features and automation workflows.",
       "Designed n8n workflows and Google Calendar/Drive integrations to sync appointments and automate data exchange with the web app.",
@@ -38,6 +38,8 @@ export const PORTFOLIO_CHUNKS: RagChunk[] = [
     ].join(" "),
     keywords: [
       "75way",
+      "getvocal",
+      "getvocal.ai",
       "experience",
       "work",
       "job",
@@ -64,7 +66,7 @@ export const PORTFOLIO_CHUNKS: RagChunk[] = [
   {
     id: "exp-prasunet",
     namespace: "experience",
-    title: "Full Stack Developer Intern — PRASUNET (Mar 2025 – Apr 2025)",
+    title: "Full Stack Developer Intern — PRASUNET (Mar 2025 - Apr 2025)",
     content:
       "Built an adaptive-learning LMS on the MERN stack with React interfaces and REST APIs for users, courses, and real-time progress tracking across 5+ subject modules.",
     keywords: [
@@ -156,6 +158,38 @@ export const PORTFOLIO_CHUNKS: RagChunk[] = [
       "graph",
       "rate limit",
     ],
+  },
+  {
+    id: "proj-hireping",
+    namespace: "projects",
+    title: "HirePing — Smart Job & Interview Alerts (TypeScript, Express, MongoDB, Web Push, RBAC)",
+    content:
+      "Built a role-based job portal & interview alert API (ADMIN, JOB_RECRUITER, JOB_SEEKER) with HttpOnly JWT cookies, Helmet, express-rate-limit, and VAPID Web Push notifications.",
+    keywords: ["hireping", "job", "interview", "web push", "vapid", "rbac", "httponly", "helmet"],
+  },
+  {
+    id: "proj-carrental",
+    namespace: "projects",
+    title: "CarRental — Async Fleet & Booking Engine (FastAPI, PostgreSQL, SQLModel, Celery, Redis)",
+    content:
+      "Built a FastAPI + PostgreSQL (SQLModel, Alembic) vehicle fleet booking backend with HttpOnly cookie auth, Celery + Redis async email/PDF workers, SlowAPI rate limiting, and React TypeScript frontend.",
+    keywords: ["carrental", "car rental", "fastapi", "python", "sqlmodel", "alembic", "celery", "postgres", "slowapi"],
+  },
+  {
+    id: "proj-eventsphere",
+    namespace: "projects",
+    title: "EventSphere — Community & RSVP Engine (TypeScript, Express, BullMQ, ClamAV, Swagger)",
+    content:
+      "Built a community event & RSVP backend using TypeScript, Express, MongoDB, BullMQ workers, ClamAV malware upload scanning, Cloudinary, and Swagger/OpenAPI documentation.",
+    keywords: ["eventsphere", "eventspehere", "event", "rsvp", "bullmq", "clamav", "swagger", "cloudinary"],
+  },
+  {
+    id: "proj-kanbanboard",
+    namespace: "projects",
+    title: "KanbanBoard — Collaborative Task Studio (React, TypeScript, @dnd-kit, Redux Toolkit, Express)",
+    content:
+      "Built a Trello-style collaborative Kanban board with @dnd-kit drag-and-drop, Redux Toolkit, React Hook Form, team role permissions, and Express + MongoDB APIs.",
+    keywords: ["kanban", "kanbanboard", "dnd-kit", "drag", "redux", "trello", "task management"],
   },
   {
     id: "skills-matrix",

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, X } from "lucide-react";
+import { ArrowUpRight, Github, X } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 
 interface ProjectCaseModalProps {
@@ -105,21 +105,34 @@ export function ProjectCaseModal({ project, onClose }: ProjectCaseModalProps) {
                     </span>
                   ))}
                 </div>
-                {project.githubUrl ? (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#e54826] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ff5733]"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    <span>View Repository</span>
-                  </a>
-                ) : (
-                  <span className="font-mono text-[11px] text-[#8b857c]">
-                    Production work @ 75way Technologies
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#e54826] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ff5733]"
+                    >
+                      <span>Visit Live Platform</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {project.githubUrl ? (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#e54826] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ff5733]"
+                    >
+                      <Github className="h-3.5 w-3.5" />
+                      <span>View Repository</span>
+                    </a>
+                  ) : (
+                    <span className="font-mono text-[11px] text-[#8b857c]">
+                      Client work @ 75way Technologies
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           </motion.div>

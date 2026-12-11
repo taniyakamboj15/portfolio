@@ -151,6 +151,41 @@ function detectUiActions(question: string): UiActionPayload[] {
       target: "algoarena",
       label: "Open AlgoArena Case Study",
     });
+  } else if (q.includes("hireping")) {
+    actions.push({
+      type: "open_project",
+      target: "hireping",
+      label: "Open HirePing Case Study",
+    });
+  } else if (q.includes("carrental") || q.includes("car rental")) {
+    actions.push({
+      type: "open_project",
+      target: "carrental",
+      label: "Open CarRental Case Study",
+    });
+  } else if (q.includes("eventsphere") || q.includes("eventspehere")) {
+    actions.push({
+      type: "open_project",
+      target: "eventsphere",
+      label: "Open EventSphere Case Study",
+    });
+  } else if (
+    q.includes("getvocal") ||
+    q.includes("75way") ||
+    q.includes("react flow") ||
+    q.includes("workflow builder")
+  ) {
+    actions.push({
+      type: "open_project",
+      target: "workflow-builder",
+      label: "Open GetVocal.ai Case Study",
+    });
+  } else if (q.includes("kanban")) {
+    actions.push({
+      type: "open_project",
+      target: "kanbanboard",
+      label: "Open KanbanBoard Case Study",
+    });
   }
 
   if (q.includes("resume") || q.includes("cv")) {
@@ -243,7 +278,7 @@ function synthesizeAnswer(
 const SYSTEM_PROMPT_RULES = `You are Taniya Kamboj's portfolio AI assistant.
 Respond in clean, crisp markdown tailored for engineering recruiters:
 1. Start with one short bold headline summary line.
-2. Follow with 2–4 concise bullet points ("- ...") highlighting concrete architectures, metrics (50+ React Flow nodes, 30% fewer re-renders, 10% faster queries), and tools.
+2. Follow with 2-4 concise bullet points ("- ...") highlighting concrete architectures, metrics (50+ React Flow nodes, 30% fewer re-renders, 10% faster queries), and tools.
 3. Include inline code formatting (\`FastAPI\`, \`LangChain\`, \`Pinecone\`, \`n8n\`) for technologies and clickable full URLs when citing GitHub repos.
 4. Rely ONLY on the retrieved context and tool outputs below. Never invent facts or mention a phone number.`;
 

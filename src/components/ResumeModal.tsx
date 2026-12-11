@@ -242,7 +242,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       className="flex flex-wrap items-baseline justify-between gap-2"
                     >
                       <span className="font-semibold text-zinc-950">
-                        {edu.degree.split("–")[0].trim()} –{" "}
+                        {edu.degree.split("-")[0].trim()} -{" "}
                         <span className="font-normal text-zinc-800">
                           {edu.institution}
                         </span>

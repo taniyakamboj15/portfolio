@@ -18,6 +18,89 @@ import { PixelMatrixCanvas } from "./PixelMatrixCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function MetricCounter({ value }: { value: string }) {
+  const match = value.match(/^(\d+)(.*)$/);
+  const hasNumeric = match !== null;
+  const target = match ? Number(match[1]) : 0;
+  const suffix = match ? match[2] : value;
+
+  const spanRef = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState(0);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const el = spanRef.current;
+    if (!el || !hasNumeric) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) {
+      setDisplay(target);
+      return;
+    }
+
+    let rafId = 0;
+    let delayTimer = 0;
+
+    const startCount = () => {
+      if (hasAnimated.current) return;
+      hasAnimated.current = true;
+
+      delayTimer = window.setTimeout(() => {
+        const durationMs = 1350;
+        const startTime = performance.now();
+
+        const step = (now: number) => {
+          const progress = Math.min(1, (now - startTime) / durationMs);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplay(Math.round(target * eased));
+          if (progress < 1) {
+            rafId = requestAnimationFrame(step);
+          }
+        };
+
+        rafId = requestAnimationFrame(step);
+      }, 220);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startCount();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(delayTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [hasNumeric, target]);
+
+  if (!hasNumeric) {
+    return (
+      <span className="font-display text-3xl font-bold text-[#f4efe6]">
+        {value}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      ref={spanRef}
+      className="font-display text-3xl font-bold tabular-nums text-[#f4efe6]"
+    >
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
 interface EditorialHeroProps {
   onOpenAsk: () => void;
   onOpenResume: () => void;
@@ -234,9 +317,7 @@ export function EditorialHero({ onOpenAsk, onOpenResume }: EditorialHeroProps) {
                 className="transition-transform duration-200 hover:scale-105"
               >
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-3xl font-bold text-[#f4efe6]">
-                    {m.value}
-                  </span>
+                  <MetricCounter value={m.value} />
                   <span className="font-mono text-[10px] font-semibold text-[#e54826]">
                     {m.unit}
                   </span>

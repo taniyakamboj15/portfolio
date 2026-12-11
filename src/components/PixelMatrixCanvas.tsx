@@ -150,19 +150,22 @@ export function PixelMatrixCanvas() {
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#f4efe6]/10 bg-[#141416] p-4 shadow-2xl">
+    <div className="group relative overflow-hidden rounded-3xl border border-[#f4efe6]/10 bg-[#141416] p-4 shadow-2xl transition-colors duration-300 hover:border-[#e54826]/35">
       <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#9d968d]">
-        <span>TK_MATRIX.CANVAS</span>
-        <span className="text-[#e54826]">SCAN ACTIVE</span>
+        <span>TANIYA.DEV // TK</span>
+        <span className="inline-flex items-center gap-1.5 text-[#e54826]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#e54826] animate-pulse" />
+          SYSTEMS LIVE
+        </span>
       </div>
       <canvas
         ref={canvasRef}
-        data-cursor="SCAN"
+        data-cursor="MOVE"
         className="mx-auto block h-[280px] w-[280px] sm:h-[320px] sm:w-[320px]"
       />
-      <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[#8b857c]">
-        <span>Hover matrix to scatter nodes</span>
-        <span>1-bit dot grid</span>
+      <div className="mt-2 flex items-center justify-between border-t border-[#f4efe6]/8 pt-2.5 font-mono text-[10px] text-[#8b857c]">
+        <span>Full-Stack &amp; GenAI Architecture</span>
+        <span className="text-[#b9b2a8]">React Flow · RAG</span>
       </div>
     </div>
   );

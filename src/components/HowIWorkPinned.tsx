@@ -66,16 +66,16 @@ export function HowIWorkPinned() {
                 I work
               </span>
             </div>
-            <p className="mt-3 max-w-xl text-sm text-[#9d968d]">
-              I take systems from an empty folder to production—wiring visual
-              React Flow builders, fast Node/FastAPI backends, and multi-agent
-              RAG pipelines.
+            <p className="mt-3 max-w-2xl text-sm text-[#9d968d]">
+              I own the full engineering lifecycle end-to-end—crafting responsive
+              pages and modular UIs, architecting secured APIs and databases,
+              orchestrating GenAI systems, and shipping tested builds.
             </p>
           </div>
 
           <div className="flex flex-col items-end gap-2">
             <div className="flex items-center gap-2 font-mono text-xs text-[#9d968d]">
-              <span>PINNED STAGE</span>
+              <span>STAGE</span>
               <span className="text-[#e54826]">
                 0{activeIndex + 1} / 0{HOW_I_WORK.length}
               </span>

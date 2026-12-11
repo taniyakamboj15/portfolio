@@ -71,7 +71,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: "75way",
     role: "Associate Software Engineer",
     company: "75way Technologies Pvt Ltd",
-    period: "Jan 2026 – Present",
+    period: "Jan 2026 - Present",
     status: "Current Role",
     stack: [
       "React.js",
@@ -108,8 +108,8 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "prasunet",
     role: "Full Stack Developer Intern",
-    company: "PRASUNET Internship Program – Tech Bharat Global Impact",
-    period: "Mar 2025 – Apr 2025",
+    company: "PRASUNET Internship Program - Tech Bharat Global Impact",
+    period: "Mar 2025 - Apr 2025",
     status: "Internship",
     stack: ["MongoDB", "Express.js", "React.js", "Node.js", "REST APIs"],
     highlights: [
@@ -133,47 +133,51 @@ export interface HowIWorkStep {
 export const HOW_I_WORK: HowIWorkStep[] = [
   {
     num: "01",
-    phase: "Frontend & Visual Builders",
-    title: "From an empty canvas to 50+ interactive nodes.",
-    subtitle: "React · Next.js · React Flow · TypeScript",
+    phase: "Frontend & UI Systems",
+    title: "End-to-end pages, modular components, and 50+ node builders.",
+    subtitle: "React · Next.js · TypeScript · React Flow · Tailwind CSS",
     bullets: [
-      "Architect visual node-based builders in React Flow with typed node schemas and smooth canvas performance.",
-      "Eliminate dashboard bottlenecks with React.memo, useMemo, and useCallback (30% fewer re-renders in production).",
+      "Architect complete responsive pages, reusable component hierarchies, and smooth client/server routing across Next.js App Router and React.",
+      "Built a production React Flow workflow studio with 50+ typed node schemas, live state sync, and fluid canvas interaction.",
+      "Eliminate UI bottlenecks through memoization (React.memo, useMemo, useCallback), cutting unnecessary re-renders by 30%.",
     ],
-    tags: ["React Flow","React.js", "TypeScript", "Next.js", "Tailwind CSS"],
+    tags: ["Pages & Components", "React Flow", "Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
     num: "02",
-    phase: "APIs, Sockets & Caching",
-    title: "Low-latency backends built for live telemetry.",
-    subtitle: "Node.js · Express · FastAPI · Redis · Socket.IO",
+    phase: "Backend, DBs & Security",
+    title: "Scalable APIs, tuned databases, and defense-in-depth security.",
+    subtitle: "Node.js · Express · FastAPI · PostgreSQL · MongoDB · Redis",
     bullets: [
-      "Build REST & WebSocket services across Node.js/Express and FastAPI with JWT authentication and strict RBAC.",
-      "Accelerate reads with Redis caching and tune MongoDB/PostgreSQL indexes (10% faster query execution).",
+      "Design RESTful and real-time Socket.IO / WebSocket services across Node.js/Express and Python FastAPI for low-latency telemetry.",
+      "Model MongoDB and PostgreSQL schemas with targeted composite indexes (-10% query time) paired with Redis caching and rate limiting.",
+      "Enforce strict API security: JWT authentication, RBAC route guards, payload sanitization, and hardened HTTP security headers.",
     ],
-    tags: ["FastAPI", "Node.js", "Socket.IO", "Redis", "JWT/RBAC"],
+    tags: ["FastAPI & Express", "MongoDB & Postgres", "Redis", "JWT & RBAC", "API Security"],
   },
   {
     num: "03",
-    phase: "GenAI, Multi-Agent RAG",
-    title: "Department-isolated agents with live tool calling.",
-    subtitle: "OpenAI · Claude · LangChain · Pinecone",
+    phase: "GenAI & Multi-Agent RAG",
+    title: "Namespace-isolated agents with grounded tool execution.",
+    subtitle: "LangChain · Pinecone · OpenAI & Claude · Embeddings",
     bullets: [
-      "Design multi-agent workflows (Support, Sales, HR, Ops) with per-agent Pinecone namespaces to prevent context bleed.",
-      "Wire LangChain tool calling for live order lookup, document summarization, and analytics.",
+      "Engineer multi-agent RAG architectures (Support, Sales, HR, Ops) with per-agent Pinecone namespaces to prevent context bleed.",
+      "Wire LangChain tool-calling agents and streaming SSE/NDJSON endpoints for live lookups, document summarization, and analytics.",
+      "Ground model responses strictly on retrieved vector context with low-temperature inference and deterministic fallback paths.",
     ],
-    tags: ["LangChain", "Pinecone", "RAG", "OpenAI & Claude"],
+    tags: ["LangChain", "Pinecone RAG", "Multi-Agent Systems", "Tool Calling", "Streaming LLMs"],
   },
   {
     num: "04",
-    phase: "Automation & Cloud Execution",
-    title: "Deterministic workflows and sandboxed runners.",
-    subtitle: "n8n · Google APIs · AWS Lambda · Docker",
+    phase: "Testing, Automation & Cloud",
+    title: "Verified test coverage, workflows, and production CI/CD.",
+    subtitle: "Jest · React Testing Library · Postman · Docker · AWS · n8n",
     bullets: [
-      "Automate Google Calendar/Drive syncing, CRM lead escalation, and external webhooks using n8n.",
-      "Ship containerized execution engines and backends on AWS (EC2, Lambda, S3), Docker, and GitHub Actions CI/CD.",
+      "Author unit and component tests with Jest and React Testing Library, and validate API contracts end-to-end using Postman & OpenAPI.",
+      "Automate Google Calendar/Drive syncs, CRM lead escalation, and external webhooks with deterministic workflows.",
+      "Containerize workloads in Docker and deploy reliably to AWS (EC2, Lambda, S3) through automated GitHub Actions CI/CD pipelines.",
     ],
-    tags: ["n8n", "Google APIs", "AWS Lambda", "Docker"],
+    tags: ["Jest & RTL", "OpenAPI & Postman", "Docker & AWS", "n8n", "CI/CD"],
   },
 ];
 
@@ -189,6 +193,7 @@ export interface ProjectItem {
   previewNodes: string[];
   stack: string[];
   githubUrl: string | null;
+  liveUrl?: string | null;
   highlights: string[];
   architectureSnippet: string;
   architectureNotes: { label: string; value: string }[];
@@ -358,18 +363,18 @@ export async function submitSolution(payload: SubmissionPayload) {
   {
     id: "workflow-builder",
     num: "04",
-    fileName: "workflow-builder.tsx",
-    title: "Visual Workflow Builder (50+ Nodes)",
-    category: "Production Work · 75way Technologies",
+    fileName: "getvocal-workflow.tsx",
+    title: "GetVocal.ai — Visual Workflow Builder (50+ Nodes)",
+    category: "Client Production · GetVocal.ai (via 75way Technologies)",
     tagline:
-      "Production node-based workflow orchestration studio supporting 50+ node types, memoized React dashboards, and n8n + Google Calendar/Drive sync.",
+      "Enterprise conversational AI workflow builder for GetVocal.ai — engineered 50+ React Flow node types, memoized React dashboards (-30% re-renders), FastAPI/Node APIs, and n8n + Google Workspace syncs.",
     accentColor: "#34d399",
-    previewBadge: "50+ Node Types · 30% Faster Renders",
+    previewBadge: "Client Work · 50+ Nodes · GetVocal.ai",
     previewNodes: [
-      "React Flow Canvas",
+      "React Flow (50+ Nodes)",
       "30% Re-render Cut",
-      "FastAPI + Express",
-      "Google Calendar / Drive",
+      "FastAPI + Express APIs",
+      "n8n + Google API Sync",
     ],
     stack: [
       "React.js",
@@ -381,16 +386,17 @@ export async function submitSolution(payload: SubmissionPayload) {
       "PostgreSQL",
     ],
     githubUrl: null,
+    liveUrl: "https://www.getvocal.ai/",
     highlights: [
-      "Built a node-based workflow builder with React Flow supporting 50+ node types for visual workflow creation.",
-      "Reduced unnecessary re-renders in React dashboards by 30% using React.memo, useMemo, and useCallback.",
-      "Designed n8n workflows and Google Calendar/Drive integrations to sync appointments and automate data exchange with the web app.",
+      "Engineered the node-based visual workflow builder in React Flow supporting 50+ typed node schemas for designing structured AI agent flows on GetVocal.ai (client project at 75way Technologies).",
+      "Cut unnecessary dashboard re-renders by 30% using React.memo, useMemo, and useCallback across complex canvas and telemetry views.",
+      "Developed Node.js/Express and FastAPI REST APIs powering live platform features, n8n workflows, Google Calendar/Drive appointment syncs, and MongoDB/PostgreSQL query optimizations (-10% query time).",
     ],
     architectureNotes: [
-      { label: "Canvas Engine", value: "React Flow (50+ typed nodes)" },
-      { label: "Optimization", value: "30% fewer re-renders via memoization" },
-      { label: "Integrations", value: "n8n + Google Calendar / Drive" },
-      { label: "Database Tuning", value: "10% faster MongoDB/PostgreSQL queries" },
+      { label: "Client / Role", value: "GetVocal.ai · Software Engineer @ 75way" },
+      { label: "Canvas Engine", value: "React Flow (50+ typed node types)" },
+      { label: "Performance", value: "30% fewer re-renders · 10% faster DB" },
+      { label: "Backend & Sync", value: "FastAPI + Express + n8n + Google APIs" },
     ],
     architectureSnippet: `// workflow-builder.tsx — Memoized 50+ Node Registry Pattern
 const CustomWorkflowNode = React.memo(function CustomWorkflowNode({
@@ -441,6 +447,198 @@ export async function updateModuleProgress(req: Request, res: Response) {
     { upsert: true, new: true }
   );
   return res.json({ status: "synced", progress });
+}`,
+  },
+  {
+    id: "hireping",
+    num: "06",
+    fileName: "hireping.alerts.ts",
+    title: "HirePing — Smart Job & Interview Alerts",
+    category: "Full-Stack · TypeScript & Security",
+    tagline:
+      "Secure job portal & real-time interview alert engine built with Express, MongoDB, Web Push (VAPID), HttpOnly JWT, and RBAC.",
+    accentColor: "#ec4899",
+    previewBadge: "Web Push (VAPID) · RBAC Auth",
+    previewNodes: [
+      "HttpOnly JWT Auth",
+      "Admin / Recruiter / Seeker",
+      "VAPID Web Push",
+      "Helmet + Rate Limiter",
+    ],
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Web Push",
+      "JWT & RBAC",
+      "Helmet",
+    ],
+    githubUrl: "https://github.com/taniyakamboj15/hirePing-backend",
+    highlights: [
+      "Engineered a role-based job & interview alert API supporting ADMIN, JOB_RECRUITER, and JOB_SEEKER permissions across protected routes.",
+      "Implemented XSS-hardened HttpOnly cookie JWT sessions, Helmet security headers, and express-rate-limit (100 req / 15m) brute-force protection.",
+      "Wired real-time browser Web Push notifications using VAPID keys alongside Winston structured logging and a React TypeScript frontend.",
+    ],
+    architectureNotes: [
+      { label: "Access Control", value: "RBAC (Admin · Recruiter · Seeker)" },
+      { label: "Session Safety", value: "HttpOnly Cookies + Helmet + Rate Limit" },
+      { label: "Notifications", value: "Web Push API with VAPID keys" },
+      { label: "Stack", value: "Express + Mongoose + TypeScript + React" },
+    ],
+    architectureSnippet: `// hireping.alerts.ts — RBAC Route Guard & VAPID Push Dispatch
+export const notifyCandidate = [
+  requireHttpOnlyJwt,
+  requireRole(["ADMIN", "JOB_RECRUITER"]),
+  async (req: AuthRequest, res: Response) => {
+    const sub = await PushSubscriptionModel.findOne({ userId: req.body.candidateId });
+    if (sub) {
+      await webpush.sendNotification(sub, JSON.stringify({
+        title: "Interview Scheduled",
+        body: req.body.slotSummary,
+      }));
+    }
+    return res.json({ dispatched: true });
+  },
+];`,
+  },
+  {
+    id: "carrental",
+    num: "07",
+    fileName: "carrental.fastapi.py",
+    title: "CarRental — Async Fleet & Booking Engine",
+    category: "Python Backend · FastAPI & Celery",
+    tagline:
+      "High-performance fleet & vehicle booking backend built with FastAPI, PostgreSQL (SQLModel + Alembic), Celery + Redis workers, and SlowAPI.",
+    accentColor: "#eab308",
+    previewBadge: "FastAPI · Celery + Redis",
+    previewNodes: [
+      "FastAPI + Pydantic",
+      "PostgreSQL + SQLModel",
+      "Celery + Redis Queue",
+      "SlowAPI Rate Guard",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLModel",
+      "Alembic",
+      "Celery",
+      "Redis",
+      "React",
+    ],
+    githubUrl: "https://github.com/taniyakamboj15/carRental-Backend",
+    highlights: [
+      "Built an async Python FastAPI backend managing vehicle fleet availability, conflict-free bookings, and role-secured admin controls.",
+      "Modeled PostgreSQL schemas with SQLModel and Alembic database migrations, paired with HttpOnly cookie JWT sessions and bcrypt hashing.",
+      "Offloaded confirmation emails and PDF generation to Celery background workers backed by Redis & Flower, guarded with SlowAPI rate limiting.",
+    ],
+    architectureNotes: [
+      { label: "API Runtime", value: "FastAPI + Uvicorn + Pydantic v2" },
+      { label: "Persistence", value: "PostgreSQL + SQLModel + Alembic" },
+      { label: "Async Workers", value: "Celery + Redis + Flower monitor" },
+      { label: "Frontend", value: "React + TypeScript + Redux Toolkit + Zustand" },
+    ],
+    architectureSnippet: `# carrental.fastapi.py — Async Booking + Celery Background Dispatch
+@router.post("/bookings", status_code=201)
+@limiter.limit("20/minute")
+async def create_booking(payload: BookingCreate, session: SessionDep, user: CurrentUser):
+    ensure_vehicle_available(session, payload.vehicle_id, payload.start_at, payload.end_at)
+    booking = save_booking(session, user_id=user.id, payload=payload)
+    send_booking_receipt_pdf.delay(str(booking.id))
+    return {"booking_id": booking.id, "status": "confirmed"}`,
+  },
+  {
+    id: "eventsphere",
+    num: "08",
+    fileName: "eventsphere.workers.ts",
+    title: "EventSphere — Community & RSVP Engine",
+    category: "Scalable Backend · BullMQ & OpenAPI",
+    tagline:
+      "Community event discovery & RSVP backend featuring BullMQ background queues, ClamAV malware scanning, Cloudinary media, and Swagger docs.",
+    accentColor: "#2dd4bf",
+    previewBadge: "BullMQ Workers · ClamAV",
+    previewNodes: [
+      "BullMQ Event Queues",
+      "ClamAV Upload Scan",
+      "Cloudinary Media",
+      "Swagger / OpenAPI",
+    ],
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "BullMQ",
+      "MongoDB",
+      "Swagger",
+      "Cloudinary",
+    ],
+    githubUrl: "https://github.com/taniyakamboj15/eventSpehere-backend",
+    highlights: [
+      "Architected a community event platform supporting private/public groups, RSVP capacity management, and recurring event schedules.",
+      "Hardened user media uploads using ClamAV malware scanning (clamscan) before persisting assets to Cloudinary.",
+      "Documented endpoints with Swagger / OpenAPI and offloaded asynchronous event notifications via BullMQ job queues.",
+    ],
+    architectureNotes: [
+      { label: "Queues", value: "BullMQ async job processing" },
+      { label: "Upload Safety", value: "ClamAV malware scan + Cloudinary" },
+      { label: "API Docs", value: "Swagger UI / OpenAPI spec" },
+      { label: "Database", value: "MongoDB + Mongoose strict TS" },
+    ],
+    architectureSnippet: `// eventsphere.workers.ts — ClamAV Media Scan + BullMQ Queue
+export async function handleEventMediaUpload(filePath: string, eventId: string) {
+  const { isInfected } = await clamscan.isInfected(filePath);
+  if (isInfected) throw new BadRequestError("Malware detected in upload.");
+
+  const asset = await cloudinary.uploader.upload(filePath, { folder: "eventsphere" });
+  await rsvpQueue.add("notify-subscribers", { eventId, coverUrl: asset.secure_url });
+  return asset.secure_url;
+}`,
+  },
+  {
+    id: "kanbanboard",
+    num: "09",
+    fileName: "kanbanboard.dnd.tsx",
+    title: "KanbanBoard — Collaborative Task Studio",
+    category: "Full-Stack · Interactive Drag & Drop",
+    tagline:
+      "Collaborative Trello-style workspace built with React, TypeScript, @dnd-kit drag-and-drop, Redux Toolkit, and Node.js/Express APIs.",
+    accentColor: "#60a5fa",
+    previewBadge: "Drag & Drop · Team RBAC",
+    previewNodes: [
+      "@dnd-kit Sortable",
+      "Redux Toolkit Store",
+      "Role Permissions",
+      "React Hook Form",
+    ],
+    stack: [
+      "React.js",
+      "TypeScript",
+      "@dnd-kit",
+      "Redux Toolkit",
+      "Express.js",
+      "MongoDB",
+    ],
+    githubUrl: "https://github.com/taniyakamboj15/kanbanboard-frontend",
+    highlights: [
+      "Built an interactive multi-column drag-and-drop board using @dnd-kit/core and @dnd-kit/sortable with optimistic UI state updates.",
+      "Managed complex team boards, comments, and activity tracking in Redux Toolkit paired with React Hook Form validation.",
+      "Integrated role-based permissions and strict TypeScript REST APIs backed by Node.js, Express, and MongoDB.",
+    ],
+    architectureNotes: [
+      { label: "Drag Engine", value: "@dnd-kit/core + sortable columns" },
+      { label: "State Layer", value: "Redux Toolkit + optimistic sync" },
+      { label: "Collaboration", value: "Team boards, comments & activity feed" },
+      { label: "Backend", value: "TypeScript Express API + MongoDB" },
+    ],
+    architectureSnippet: `// kanbanboard.dnd.tsx — Optimistic Column Reorder via @dnd-kit + Redux
+export function handleDragEnd(event: DragEndEvent, dispatch: AppDispatch) {
+  const { active, over } = event;
+  if (!over || active.id === over.id) return;
+
+  dispatch(moveTaskOptimistic({ taskId: String(active.id), targetId: String(over.id) }));
+  dispatch(syncTaskPositionThunk({ taskId: String(active.id), overId: String(over.id) }));
 }`,
   },
 ];
@@ -551,7 +749,7 @@ export const PATH_TIMELINE: PathNode[] = [
   {
     id: "75way-path",
     side: "left",
-    period: "Jan 2026 – Present",
+    period: "Jan 2026 - Present",
     badge: "Current Role",
     title: "Associate Software Engineer",
     org: "75way Technologies Pvt Ltd",
@@ -562,7 +760,7 @@ export const PATH_TIMELINE: PathNode[] = [
   {
     id: "mca-path",
     side: "right",
-    period: "2024 – 2026",
+    period: "2024 - 2026",
     badge: "Postgraduate",
     title: "MCA — Master of Computer Applications",
     org: "Graphic Era Deemed to be University",
@@ -573,10 +771,10 @@ export const PATH_TIMELINE: PathNode[] = [
   {
     id: "prasunet-path",
     side: "left",
-    period: "Mar 2025 – Apr 2025",
+    period: "Mar 2025 - Apr 2025",
     badge: "Internship",
     title: "Full Stack Developer Intern",
-    org: "PRASUNET – Tech Bharat Global Impact",
+    org: "PRASUNET - Tech Bharat Global Impact",
     detail:
       "Built an adaptive-learning LMS on the MERN stack with React interfaces, REST APIs for users & courses, and real-time progress tracking across 5+ subject modules.",
     metrics: ["MERN Stack", "5+ Modules"],
@@ -584,9 +782,9 @@ export const PATH_TIMELINE: PathNode[] = [
   {
     id: "bca-path",
     side: "right",
-    period: "2021 – 2024",
+    period: "2021 - 2024",
     badge: "Undergraduate",
-    title: "BCA — Bachelor of Computer Applications",
+    title: "BCA - Bachelor of Computer Applications",
     org: "Graphic Era Deemed to be University",
     detail:
       "Built strong foundations in data structures, algorithms, relational databases, and modern web engineering.",
@@ -596,15 +794,15 @@ export const PATH_TIMELINE: PathNode[] = [
 
 export const EDUCATION = [
   {
-    degree: "MCA – Master of Computer Applications",
+    degree: "MCA - Master of Computer Applications",
     institution: "Graphic Era Deemed to be University",
-    period: "2024 – 2026",
+    period: "2024 - 2026",
     score: "CGPA: 7.72/10",
   },
   {
-    degree: "BCA – Bachelor of Computer Applications",
+    degree: "BCA - Bachelor of Computer Applications",
     institution: "Graphic Era Deemed to be University",
-    period: "2021 – 2024",
+    period: "2021 - 2024",
     score: "CGPA: 8.55/10",
   },
 ];

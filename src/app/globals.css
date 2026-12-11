@@ -70,31 +70,52 @@
 /* Tactile keyboard keycap bevel + back-glow hover */
 .keycap-tile {
   position: relative;
-  background: linear-gradient(180deg, #1b1b1d 0%, #121214 100%);
+  overflow: hidden;
+  background: linear-gradient(180deg, #1d1d21 0%, #121215 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 3px 0 #09090a,
-    0 6px 14px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 4px 0 #08080a,
+    0 8px 18px rgba(0, 0, 0, 0.5);
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms ease,
-    border-color 180ms ease;
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.keycap-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    90px circle at 50% 100%,
+    var(--key-glow, rgba(229, 72, 38, 0.45)),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
 }
 
 .keycap-tile:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.015);
+  border-color: rgba(244, 239, 230, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 5px 0 #09090a,
-    0 0 24px -4px var(--key-glow, rgba(229, 72, 38, 0.55));
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 0 #08080a,
+    0 0 28px -4px var(--key-glow, rgba(229, 72, 38, 0.65));
+}
+
+.keycap-tile:hover::after {
+  opacity: 0.24;
 }
 
 .keycap-tile:active {
-  transform: translateY(2px);
+  transform: translateY(2px) scale(0.985);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 0 #09090a,
-    0 0 18px -2px var(--key-glow, rgba(229, 72, 38, 0.65));
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 #08080a,
+    0 0 20px -2px var(--key-glow, rgba(229, 72, 38, 0.7));
 }
 
 /* Hide default cursor only on desktop fine pointers when custom cursor active */

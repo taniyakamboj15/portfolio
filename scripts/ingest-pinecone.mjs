@@ -30,14 +30,14 @@ const CHUNKS = [
     id: "exp-75way",
     namespace: "experience",
     title:
-      "Associate Software Engineer — 75way Technologies Pvt Ltd (Jan 2026 – Present)",
+      "Associate Software Engineer — 75way Technologies Pvt Ltd (Jan 2026 - Present)",
     content:
       "Built a node-based workflow builder with React Flow supporting 50+ node types for visual workflow creation. Reduced unnecessary re-renders in React dashboards by 30% using React.memo, useMemo, and useCallback. Developed REST APIs in Node.js/Express and FastAPI powering real-time dashboard features and automation workflows. Designed n8n workflows and Google Calendar/Drive integrations to sync appointments and automate data exchange with the web app. Optimized MongoDB/PostgreSQL queries and indexes, cutting query time by 10%; contributed to code reviews and CI/CD pipelines.",
   },
   {
     id: "exp-prasunet",
     namespace: "experience",
-    title: "Full Stack Developer Intern — PRASUNET (Mar 2025 – Apr 2025)",
+    title: "Full Stack Developer Intern — PRASUNET (Mar 2025 - Apr 2025)",
     content:
       "Built an adaptive-learning LMS on the MERN stack with React interfaces and REST APIs for users, courses, and real-time progress tracking across 5+ subject modules.",
   },
@@ -75,7 +75,7 @@ const CHUNKS = [
     namespace: "profile",
     title: "Education, Location & Links",
     content:
-      "Taniya Kamboj is based in Chandigarh, India. Education: MCA at Graphic Era Deemed to be University (2024–2026, CGPA 7.72/10) and BCA at Graphic Era Deemed to be University (2021–2024, CGPA 8.55/10). Email: taniyakamboj184@gmail.com. GitHub: https://github.com/taniyakamboj15. LinkedIn: https://www.linkedin.com/in/dev-taniyakamboj/.",
+      "Taniya Kamboj is based in Chandigarh, India. Education: MCA at Graphic Era Deemed to be University (2024-2026, CGPA 7.72/10) and BCA at Graphic Era Deemed to be University (2021-2024, CGPA 8.55/10). Email: taniyakamboj184@gmail.com. GitHub: https://github.com/taniyakamboj15. LinkedIn: https://www.linkedin.com/in/dev-taniyakamboj/.",
   },
 ];
 
