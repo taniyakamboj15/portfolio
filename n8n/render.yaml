@@ -7,6 +7,8 @@ services:
     plan: free
     healthCheckPath: /healthz
     envVars:
+      - key: PORT
+        value: "5678"
       - key: N8N_PORT
         value: "5678"
       - key: N8N_LISTEN_ADDRESS
@@ -15,6 +17,8 @@ services:
         value: https
       - key: N8N_PROXY_HOPS
         value: "1"
+      - key: N8N_RUNNERS_ENABLED
+        value: "false"
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
       - key: N8N_HOST
