@@ -1,4 +1,4 @@
-FROM docker.n8n.io/n8nio/n8n:latest
+FROM ghcr.io/n8n-io/n8n:latest
 
 # Production defaults for Render / Railway reverse-proxied deployments
 ENV N8N_PORT=5678 \
