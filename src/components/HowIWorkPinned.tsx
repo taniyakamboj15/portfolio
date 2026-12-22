@@ -67,7 +67,7 @@ export function HowIWorkPinned() {
               </span>
             </div>
             <p className="mt-3 max-w-2xl text-sm text-[#9d968d]">
-              I own the full engineering lifecycle end-to-end—crafting responsive
+              I own the full engineering lifecycle end-to-end crafting responsive
               pages and modular UIs, architecting secured APIs and databases,
               orchestrating GenAI systems, and shipping tested builds.
             </p>

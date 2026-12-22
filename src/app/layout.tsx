@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Taniya Kamboj",
   },
   description:
-    "Full-Stack & AI Engineer building real-time React/Next.js dashboards, React Flow workflow builders (50+ node types), Node.js/FastAPI backends, n8n automations, and RAG multi-agent AI platforms.",
+    "Full-Stack & AI Engineer (1+ year exp) building React/Next.js/Angular apps, React Flow workflow builders (50+ nodes), REST/GraphQL APIs with Node.js & FastAPI, n8n automations, and Pinecone multi-agent RAG platforms.",
   applicationName: "Taniya Kamboj Portfolio",
   authors: [{ name: PROFILE.name, url: PROFILE_LINKS.github || siteUrl }],
   creator: PROFILE.name,
@@ -93,8 +93,12 @@ const PERSON_JSON_LD = {
   knowsAbout: [
     "Full Stack Development",
     "Next.js",
+    "Angular",
     "React Flow",
     "TypeScript",
+    "Redux",
+    "Zustand",
+    "GraphQL",
     "Python",
     "FastAPI",
     "LangChain",
@@ -103,7 +107,11 @@ const PERSON_JSON_LD = {
     "n8n",
     "AWS",
     "Docker",
+    "MySQL",
+    "PostgreSQL",
     "Redis",
+    "Vitest",
+    "Jest",
   ],
 };
 

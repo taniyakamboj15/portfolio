@@ -222,6 +222,78 @@ export function TechIcon({ iconId }: TechIconProps) {
           PM
         </span>
       );
+    case "angular":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#3a0a15] font-mono text-[9px] font-bold text-[#ff4d6d]">
+          NG
+        </span>
+      );
+    case "scss":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#361529] font-mono text-[8.5px] font-bold text-[#f472b6]">
+          SCSS
+        </span>
+      );
+    case "figma":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#2e1612] font-mono text-[9px] font-bold text-[#fb7185]">
+          FG
+        </span>
+      );
+    case "redux":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#24163c] font-mono text-[9px] font-bold text-[#a78bfa]">
+          RDX
+        </span>
+      );
+    case "zustand":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#2f1e0e] font-mono text-[9px] font-bold text-[#fbbf24]">
+          ZUS
+        </span>
+      );
+    case "reactquery":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#381216] font-mono text-[9px] font-bold text-[#f87171]">
+          RQ
+        </span>
+      );
+    case "graphql":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#38112d] font-mono text-[9px] font-bold text-[#f472b6]">
+          GQL
+        </span>
+      );
+    case "webpack":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#122738] font-mono text-[9px] font-bold text-[#7dd3fc]">
+          WP
+        </span>
+      );
+    case "mysql":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#0f2933] font-mono text-[9px] font-bold text-[#38bdf8]">
+          SQL
+        </span>
+      );
+    case "vitest":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#2b240c] font-mono text-[9px] font-bold text-[#facc15]">
+          VT
+        </span>
+      );
+    case "supertest":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#0e2d24] font-mono text-[9px] font-bold text-[#34d399]">
+          ST
+        </span>
+      );
+    case "agile":
+      return (
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#102636] font-mono text-[9px] font-bold text-[#38bdf8]">
+          AGL
+        </span>
+      );
     default:
       return (
         <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#1f2c14] font-mono text-[9px] font-bold text-[#a3e635]">

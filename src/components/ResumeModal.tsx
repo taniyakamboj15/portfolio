@@ -11,32 +11,43 @@ import {
 } from "@/data/portfolio";
 
 const RESUME_SKILLS = [
-  { label: "Languages", value: "JavaScript, TypeScript, Python" },
+  {
+    label: "Core Concepts",
+    value:
+      "Data Structures & Algorithms, OOP, DBMS, SQL, System Design Fundamentals, Microservices",
+  },
+  { label: "Languages", value: "JavaScript (ES6+), TypeScript, Python" },
   {
     label: "Frontend",
-    value: "React.js, Next.js, React Flow, Tailwind CSS, HTML5, CSS3",
+    value:
+      "React.js, Next.js, Angular, HTML5, CSS3, SCSS, Tailwind CSS, React Flow, Responsive Design, Figma",
   },
   {
-    label: "Backend",
+    label: "State & Performance",
     value:
-      "Node.js, Express.js, FastAPI, REST APIs, WebSockets, Socket.IO, JWT, RBAC",
+      "Redux, Zustand, React Query (TanStack Query), GraphQL, Lazy Loading, Code Splitting, Webpack, Memoization",
   },
-  { label: "Databases", value: "MongoDB, PostgreSQL, Redis" },
+  {
+    label: "Backend & Security",
+    value:
+      "Node.js, Express.js, FastAPI, REST APIs, WebSockets, Socket.IO, JWT, RBAC, API Rate Limiting, CORS, Google APIs",
+  },
+  {
+    label: "Agentic AI & GenAI",
+    value:
+      "Multi-Agent Workflows, Tool/Function Calling, LangChain, RAG, Embeddings, Pinecone, OpenAI & Claude APIs, Prompt Engineering, n8n",
+  },
+  { label: "Databases", value: "MongoDB, PostgreSQL, MySQL, Redis" },
   {
     label: "Cloud & DevOps",
-    value: "AWS (EC2, Lambda, S3), Docker, GitHub Actions (CI/CD), Linux, Firebase",
-  },
-  {
-    label: "GenAI & LLM Engineering",
     value:
-      "OpenAI & Claude APIs, LangChain, RAG, Embeddings, Pinecone, Tool Calling, Multi-Agent Workflows",
+      "AWS (EC2, Lambda, S3), Docker, Docker Compose, Git, GitHub, GitHub Actions (CI/CD), Linux, Firebase",
   },
+  { label: "Testing", value: "Jest, Vitest, React Testing Library, Supertest" },
   {
-    label: "Automation & Integrations",
-    value: "n8n, Google APIs, Third-Party API Integration",
+    label: "Tools & Practices",
+    value: "Agile/Scrum, Postman, Swagger/OpenAPI, Slack, AI-assisted development tools",
   },
-  { label: "Testing", value: "Jest, React Testing Library" },
-  { label: "Tools", value: "Git, GitHub, Postman, Swagger/OpenAPI" },
 ];
 
 interface ResumeModalProps {
@@ -137,6 +148,15 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       GitHub
                     </a>
                   )}
+                  <span className="text-zinc-500"> | </span>
+                  <a
+                    href="https://taniyakamboj.pro"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline"
+                  >
+                    taniyakamboj.pro
+                  </a>
                 </p>
               </header>
 
