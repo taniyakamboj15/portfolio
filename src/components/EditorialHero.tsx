@@ -9,7 +9,6 @@ import {
   FileText,
   Github,
   Linkedin,
-  MapPin,
   Sparkles,
 } from "lucide-react";
 import { PROFILE, PROFILE_LINKS } from "@/data/portfolio";
@@ -204,10 +203,6 @@ export function EditorialHero({ onOpenAsk, onOpenResume }: EditorialHeroProps) {
             <span>Associate Software Engineer @ 75way Technologies</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#e54826]" />
-              {PROFILE.location}
-            </span>
             <span className="rounded-md border border-[#f4efe6]/10 bg-[#1a1a1c] px-2 py-0.5 text-[#f4efe6]">
               IST {istTime}
             </span>

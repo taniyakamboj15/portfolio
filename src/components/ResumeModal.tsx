@@ -116,7 +116,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   {PROFILE.name}
                 </h1>
                 <p className="mt-0.5 text-[11px] text-zinc-700">
-                  {PROFILE.location} |{" "}
                   <a
                     href={`mailto:${PROFILE_LINKS.email}`}
                     className="text-blue-700 underline"

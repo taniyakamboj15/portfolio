@@ -73,9 +73,9 @@ const CHUNKS = [
   {
     id: "edu-profile",
     namespace: "profile",
-    title: "Education, Location & Links",
+    title: "Education & Links",
     content:
-      "Taniya Kamboj is based in Chandigarh, India. Education: MCA at Graphic Era Deemed to be University (2024-2026, CGPA 7.72/10) and BCA at Graphic Era Deemed to be University (2021-2024, CGPA 8.55/10). Email: taniyakamboj184@gmail.com. GitHub: https://github.com/taniyakamboj15. LinkedIn: https://www.linkedin.com/in/dev-taniyakamboj/.",
+      "Education: MCA at Graphic Era Deemed to be University (2024-2026, CGPA 7.72/10) and BCA at Graphic Era Deemed to be University (2021-2024, CGPA 8.55/10). Email: taniyakamboj184@gmail.com. GitHub: https://github.com/taniyakamboj15. LinkedIn: https://www.linkedin.com/in/dev-taniyakamboj/.",
   },
 ];
 

@@ -18,7 +18,6 @@ export const PROFILE_LINKS: ProfileLinks = {
 export const PROFILE = {
   name: "Taniya Kamboj",
   initials: "TK",
-  location: "Chandigarh, India",
   timezone: "Asia/Kolkata",
   headlineTop: "FULL-STACK",
   headlineBottom: "AI ENGINEER",

@@ -192,7 +192,7 @@ export function ContactFooter({ onOpenAsk, onOpenResume }: ContactFooterProps) {
             </div>
 
             <p className="font-mono text-[11px] text-[#706a62]">
-              © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
+              © {new Date().getFullYear()} {PROFILE.name}
             </p>
 
             <button

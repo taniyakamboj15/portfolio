@@ -269,7 +269,7 @@ function synthesizeAnswer(
   }
 
   if (parts.length === 0) {
-    return `**${PROFILE.name} — Full-Stack & AI Engineer (${PROFILE.location})**\n- ${PROFILE.summary}`;
+    return `**${PROFILE.name} — Full-Stack & AI Engineer**\n- ${PROFILE.summary}`;
   }
 
   return parts.join("\n\n");
@@ -280,7 +280,7 @@ Respond in clean, crisp markdown tailored for engineering recruiters:
 1. Start with one short bold headline summary line.
 2. Follow with 2-4 concise bullet points ("- ...") highlighting concrete architectures, metrics (50+ React Flow nodes, 30% fewer re-renders, 10% faster queries), and tools.
 3. Include inline code formatting (\`FastAPI\`, \`LangChain\`, \`Pinecone\`, \`n8n\`) for technologies and clickable full URLs when citing GitHub repos.
-4. Rely ONLY on the retrieved context and tool outputs below. Never invent facts or mention a phone number.`;
+4. Rely ONLY on the retrieved context and tool outputs below. Never invent facts or mention a phone number or location.`;
 
 export async function POST(req: Request) {
   const startTime = Date.now();

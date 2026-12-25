@@ -256,8 +256,8 @@ export const PORTFOLIO_CHUNKS: RagChunk[] = [
   {
     id: "edu-profile",
     namespace: "profile",
-    title: "Education, Location & Links",
-    content: `Based in ${PROFILE.location}. ${EDUCATION.map(
+    title: "Education & Links",
+    content: `${EDUCATION.map(
       (e) => `${e.degree} at ${e.institution} (${e.period}, ${e.score})`
     ).join("; ")}. Email: ${PROFILE_LINKS.email}. GitHub: ${PROFILE_LINKS.github}. LinkedIn: ${PROFILE_LINKS.linkedin}.`,
     keywords: [
@@ -268,8 +268,6 @@ export const PORTFOLIO_CHUNKS: RagChunk[] = [
       "university",
       "cgpa",
       "degree",
-      "location",
-      "chandigarh",
       "contact",
       "email",
       "github",
@@ -498,7 +496,7 @@ export async function retrievePortfolioContext(
 
 export function getFullResumeContextText(): string {
   return [
-    `Name: ${PROFILE.name} (${PROFILE.location})`,
+    `Name: ${PROFILE.name}`,
     `Summary: ${PROFILE.summary}`,
     `Experience: ${EXPERIENCE.map(
       (e) =>

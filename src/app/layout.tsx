@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     "Pinecone RAG",
     "FastAPI",
     "n8n Automation",
-    "Chandigarh",
   ],
   alternates: {
     canonical: "/",
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicoyn-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
       { url: "/software-developer.png", sizes: "512x512", type: "image/png" },
     ],
@@ -76,11 +75,6 @@ const PERSON_JSON_LD = {
   url: siteUrl,
   image: `${siteUrl}/software-developer.png`,
   email: `mailto:${PROFILE_LINKS.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Chandigarh",
-    addressCountry: "IN",
-  },
   worksFor: {
     "@type": "Organization",
     name: "75way Technologies Pvt Ltd",

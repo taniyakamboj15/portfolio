@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
               borderRadius: 9999,
             }}
           >
-            Chandigarh, India
+            Full-Stack &amp; GenAI
           </span>
         </div>
 
